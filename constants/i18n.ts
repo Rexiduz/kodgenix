@@ -23,12 +23,12 @@ const price = PRICE_FROM_THB.toLocaleString('en-US')
 
 const th = {
   meta: {
-    title: `รับทำเว็บไซต์ สุรินทร์ เริ่มต้น ${price} บาท | KodGenix`,
+    title: `รับทำเว็บไซต์ สุรินทร์ และทั่วประเทศ เริ่มต้น ${price} บาท | KodGenix`,
     description:
-      'รับทำเว็บไซต์ในจังหวัดสุรินทร์ เว็บไซต์ร้านค้า ร้านอาหาร โฮมสเตย์ บริษัท ระบบหลังบ้าน และแอปพลิเคชัน ' +
-      `ราคาเริ่มต้น ${price} บาท ปรึกษาและประเมินราคาฟรีทาง LINE: ${LINE_ID}`,
+      `รับทำเว็บไซต์ เว็บแอป และระบบหลังบ้าน ราคาเริ่มต้น ${price} บาท โดยนักพัฒนา Full Stack ประจำจังหวัดสุรินทร์ ` +
+      `รับงานทั่วประเทศ ปรึกษาและประเมินราคาฟรีทาง LINE: ${LINE_ID}`,
     ogLocale: 'th_TH',
-    ogImageAlt: 'KodGenix รับทำเว็บไซต์ สุรินทร์'
+    ogImageAlt: 'KodGenix รับทำเว็บไซต์ สุรินทร์ และทั่วประเทศ'
   },
   nav: {
     label: 'เมนูหลัก',
@@ -48,11 +48,11 @@ const th = {
     quote: 'ขอประเมินราคาฟรี'
   },
   hero: {
-    badge: 'Full Stack Developer · สุรินทร์',
+    badge: 'ประจำอยู่ที่สุรินทร์ · รับงานทั่วประเทศ',
     titleBefore: 'รับทำเว็บไซต์',
-    titleHighlight: 'สุรินทร์',
+    titleHighlight: 'ที่ลูกค้าหาเจอ',
     description:
-      'ออกแบบและพัฒนาเว็บไซต์ ระบบหลังบ้าน และแอปพลิเคชัน ให้ร้านค้าและธุรกิจในสุรินทร์ ' +
+      'ออกแบบและพัฒนาเว็บไซต์ ระบบหลังบ้าน และแอปพลิเคชัน ให้ร้านค้าและธุรกิจทุกขนาด ' +
       'ลูกค้าค้นเจอใน Google ใช้งานง่ายบนมือถือ และดูแลต่อได้ไม่ยุ่งยาก',
     priceLabel: 'เริ่มต้น',
     priceUnit: 'บาท',
@@ -70,7 +70,7 @@ const th = {
     eyebrow: 'เหมาะกับใคร',
     heading: 'ทำเว็บให้ธุรกิจแบบไหนได้บ้าง',
     intro:
-      'ตัวอย่างธุรกิจในสุรินทร์ที่เว็บไซต์ช่วยให้ลูกค้าหาเจอ และตัดสินใจเลือกคุณได้ง่ายขึ้น',
+      'ตัวอย่างธุรกิจที่เว็บไซต์ช่วยให้ลูกค้าหาเจอ และตัดสินใจเลือกคุณได้ง่ายขึ้น',
     items: [
       {
         icon: 'food' as IndustryIcon,
@@ -86,9 +86,9 @@ const th = {
       },
       {
         icon: 'shop' as IndustryIcon,
-        title: 'ผ้าไหม & สินค้าชุมชน',
+        title: 'ร้านค้า & สินค้า OTOP',
         description:
-          'แคตตาล็อกสินค้าพร้อมรูปสวย ๆ เล่าเรื่องราวงานฝีมือ และสั่งซื้อผ่าน LINE ได้ทันที'
+          'แคตตาล็อกสินค้าอย่างผ้าไหมและงานฝีมือ พร้อมรูปสวย ๆ และสั่งซื้อผ่าน LINE ได้ทันที'
       },
       {
         icon: 'clinic' as IndustryIcon,
@@ -112,7 +112,7 @@ const th = {
   },
   services: {
     eyebrow: 'บริการ',
-    heading: 'บริการรับทำเว็บไซต์ในสุรินทร์',
+    heading: 'บริการรับทำเว็บไซต์',
     intro:
       'ดูแลให้ครบตั้งแต่ออกแบบ พัฒนา จนนำขึ้นออนไลน์พร้อมใช้งาน',
     items: [
@@ -147,10 +147,10 @@ const th = {
       note: 'ราคาจริงขึ้นอยู่กับขอบเขตงาน',
       points: ['ประเมินราคาฟรี ไม่มีข้อผูกมัด', 'แจ้งราคาและระยะเวลาก่อนเริ่มงาน']
     },
-    areaHeading: 'พื้นที่ให้บริการ',
+    areaHeading: 'รับงานทั่วประเทศ',
     area:
-      'ทั่วจังหวัดสุรินทร์ ทั้งอำเภอเมืองสุรินทร์ ปราสาท ศีขรภูมิ ท่าตูม รัตนบุรี สังขะ ชุมพลบุรี ' +
-      'และอำเภออื่น ๆ รวมถึงบุรีรัมย์ ศรีสะเกษ และคุยงานออนไลน์ได้ทั่วประเทศ'
+      'ประจำอยู่ที่จังหวัดสุรินทร์ คุยงาน ส่งงาน และตรวจงานผ่าน LINE ได้ทุกที่ ' +
+      'ไม่ว่าคุณจะอยู่สุรินทร์ บุรีรัมย์ ศรีสะเกษ กรุงเทพฯ หรือจังหวัดไหนก็ตาม'
   },
   process: {
     eyebrow: 'ขั้นตอน',
@@ -209,9 +209,10 @@ const th = {
         answer: 'ได้ ช่วยแนะนำการจดโดเมน และตั้งค่าให้เว็บออนไลน์ได้ครบ'
       },
       {
-        question: 'อยู่อำเภออื่นหรือต่างจังหวัด จ้างได้ไหม?',
+        question: 'อยู่ที่ไหน รับงานพื้นที่ไหนบ้าง?',
         answer:
-          'ได้ คุยงาน ส่งงาน และตรวจงานผ่าน LINE ได้ทั้งหมด รับงานทั่วสุรินทร์ จังหวัดใกล้เคียง และทั่วประเทศ'
+          'ประจำอยู่ที่จังหวัดสุรินทร์ และรับงานทั่วประเทศ คุยงาน ส่งงาน และตรวจงานผ่าน LINE ได้ทั้งหมด ' +
+          'ไม่ว่าจะอยู่ในสุรินทร์ จังหวัดใกล้เคียง หรือต่างจังหวัด'
       },
       {
         question: 'ใช้เวลาทำนานแค่ไหน?',
@@ -233,10 +234,11 @@ const th = {
     emailLabel: 'หรืออีเมล'
   },
   footer: {
-    tagline: 'รับทำเว็บไซต์ สุรินทร์'
+    tagline: 'รับทำเว็บไซต์ · ประจำอยู่ที่สุรินทร์ รับงานทั่วประเทศ'
   },
   schema: {
     areaServed: ['จังหวัดสุรินทร์', 'จังหวัดบุรีรัมย์', 'จังหวัดศรีสะเกษ'],
+    country: 'ประเทศไทย',
     locality: 'สุรินทร์',
     region: 'สุรินทร์'
   }
@@ -246,12 +248,12 @@ export type Dictionary = typeof th
 
 const en: Dictionary = {
   meta: {
-    title: `Website Development in Surin, Thailand – from ${price} THB | KodGenix`,
+    title: `Website Development in Surin & Across Thailand – from ${price} THB | KodGenix`,
     description:
-      'Website development in Surin, Thailand: websites for shops, restaurants, homestays and companies, ' +
-      `back-office systems and apps. From ${price} THB. Free consultation on LINE: ${LINE_ID}`,
+      `Websites, web apps and back-office systems from ${price} THB, by a full stack developer based in Surin ` +
+      `and working with clients across Thailand. Free consultation on LINE: ${LINE_ID}`,
     ogLocale: 'en_US',
-    ogImageAlt: 'KodGenix – website development in Surin, Thailand'
+    ogImageAlt: 'KodGenix – website development in Surin and across Thailand'
   },
   nav: {
     label: 'Main navigation',
@@ -271,11 +273,11 @@ const en: Dictionary = {
     quote: 'Get a free quote'
   },
   hero: {
-    badge: 'Full Stack Developer · Surin',
-    titleBefore: 'Website Development in',
-    titleHighlight: 'Surin',
+    badge: 'Based in Surin · Working nationwide',
+    titleBefore: 'Websites that get your business',
+    titleHighlight: 'found',
     description:
-      'Websites, back-office systems and apps for shops and businesses in Surin. ' +
+      'Websites, back-office systems and apps for shops and businesses of every size. ' +
       'Easy to find on Google, easy to use on a phone, and easy to keep up to date.',
     priceLabel: 'From',
     priceUnit: 'THB',
@@ -293,7 +295,7 @@ const en: Dictionary = {
     eyebrow: 'Who it’s for',
     heading: 'Websites for every kind of local business',
     intro:
-      'A few examples of businesses in Surin where a website helps customers find you and choose you.',
+      'A few examples of businesses where a website helps customers find you and choose you.',
     items: [
       {
         icon: 'food',
@@ -309,9 +311,9 @@ const en: Dictionary = {
       },
       {
         icon: 'shop',
-        title: 'Silk & community products',
+        title: 'Shops & local products',
         description:
-          'A product catalogue with great photos, the story behind the craft, and ordering via LINE.'
+          'A catalogue for products like silk and handicrafts, with great photos and ordering via LINE.'
       },
       {
         icon: 'clinic',
@@ -334,7 +336,7 @@ const en: Dictionary = {
   },
   services: {
     eyebrow: 'Services',
-    heading: 'Website Development Services in Surin',
+    heading: 'Website Development Services',
     intro: 'Everything from design and development through to launch.',
     items: [
       {
@@ -368,10 +370,10 @@ const en: Dictionary = {
       note: 'Final price depends on scope',
       points: ['Free quote, no obligation', 'Price and timeline agreed before work starts']
     },
-    areaHeading: 'Service area',
+    areaHeading: 'Working nationwide',
     area:
-      'All of Surin province, including Mueang Surin, Prasat, Sikhoraphum, Tha Tum, Rattanaburi, Sangkha, ' +
-      'Chumphon Buri and other districts, plus Buriram, Sisaket, and remote projects anywhere in Thailand.'
+      'Based in Surin province. Briefing, delivery and reviews all happen over LINE, ' +
+      'whether you are in Surin, Buriram, Sisaket, Bangkok or anywhere else in Thailand.'
   },
   process: {
     eyebrow: 'Process',
@@ -430,9 +432,10 @@ const en: Dictionary = {
         answer: 'Yes. You’ll get help registering a domain and everything needed to put the site online.'
       },
       {
-        question: 'I’m outside Mueang Surin or in another province. Can I still hire you?',
+        question: 'Where are you based, and where do you work?',
         answer:
-          'Yes. Briefing, delivery and reviews can all happen over LINE, anywhere in Surin, nearby provinces or Thailand.'
+          'Based in Surin province and working with clients across Thailand. Briefing, delivery and reviews ' +
+          'all happen over LINE, wherever you are.'
       },
       {
         question: 'How long does it take?',
@@ -454,10 +457,11 @@ const en: Dictionary = {
     emailLabel: 'or email'
   },
   footer: {
-    tagline: 'Website development in Surin, Thailand'
+    tagline: 'Website development · Based in Surin, working across Thailand'
   },
   schema: {
     areaServed: ['Surin Province', 'Buriram Province', 'Sisaket Province'],
+    country: 'Thailand',
     locality: 'Surin',
     region: 'Surin'
   }

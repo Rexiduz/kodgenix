@@ -27,7 +27,9 @@ export default function Hero({ locale }: { locale: Locale }) {
           </p>
 
           <h1 className="mt-6 text-display font-semibold text-ink md:text-display-lg">
-            {t.titleBefore} <span className="text-accent">{t.titleHighlight}</span>
+            {t.titleBefore}{' '}
+            {/* inline-block keeps the highlighted phrase from breaking mid-way */}
+            <span className="inline-block text-accent">{t.titleHighlight}</span>
           </h1>
 
           <p className="mt-4 text-body text-ink-secondary">{t.description}</p>

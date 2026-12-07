@@ -66,10 +66,11 @@ export function buildJsonLd(locale: Locale) {
       addressRegion: t.schema.region,
       addressCountry: 'TH'
     },
-    areaServed: t.schema.areaServed.map((name) => ({
-      '@type': 'AdministrativeArea',
-      name
-    })),
+    // Surin and its neighbours first, then the whole country.
+    areaServed: [
+      ...t.schema.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name })),
+      { '@type': 'Country', name: t.schema.country }
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
