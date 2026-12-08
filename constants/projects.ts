@@ -47,7 +47,7 @@ export const projects: Project[] = [
     tag: { th: 'เว็บแอป · ระบบจัดการเนื้อหา', en: 'Web app · CMS' },
     description: {
       th: 'ระบบจัดการเนื้อหาสไตล์ Facebook ลองใช้ได้ด้วย demo@fbcms.com / P@ssword',
-      en: 'A Facebook-style content management app. Try it with demo@fbcms.com / P@ssword.'
+      en: 'A content management app modelled on Facebook. Try it with demo@fbcms.com / P@ssword.'
     }
   }
 ]

@@ -9,18 +9,23 @@ export const localePath: Record<Locale, string> = {
   en: '/en'
 }
 
-export type IndustryIcon =
-  | 'food'
-  | 'stay'
-  | 'shop'
-  | 'clinic'
-  | 'company'
-  | 'system'
+export const languages: Record<Locale, { short: string; name: string }> = {
+  th: { short: 'TH', name: 'ภาษาไทย' },
+  en: { short: 'EN', name: 'English' }
+}
 
+export type BenefitIcon = 'search' | 'mobile' | 'speed' | 'chat' | 'person'
 export type ServiceIcon = 'website' | 'webapp' | 'mobile' | 'care'
+export type IndustryIcon = 'food' | 'stay' | 'shop' | 'clinic' | 'company' | 'system'
 
 const price = PRICE_FROM_THB.toLocaleString('en-US')
 
+/*
+ * Copy rules from the landing-page-design skill: no hyphens or dashes inside
+ * visible text, sentence case for headings and buttons, no invented facts.
+ * Surin stays in the meta tags, JSON-LD and a few natural mentions; the rest
+ * of the copy offers work anywhere in the country.
+ */
 const th = {
   meta: {
     title: `รับทำเว็บไซต์ สุรินทร์ และทั่วประเทศ เริ่มต้น ${price} บาท | KodGenix`,
@@ -30,113 +35,127 @@ const th = {
     ogLocale: 'th_TH',
     ogImageAlt: 'KodGenix รับทำเว็บไซต์ สุรินทร์ และทั่วประเทศ'
   },
+  skipLink: 'ข้ามไปยังเนื้อหา',
   nav: {
     label: 'เมนูหลัก',
     home: 'KodGenix หน้าแรก',
     links: [
-      { href: '#services', label: 'บริการ' },
-      { href: '#process', label: 'ขั้นตอน' },
-      { href: '#projects', label: 'ผลงาน' },
-      { href: '#faq', label: 'คำถาม' }
+      { id: 'benefits', label: 'จุดเด่น' },
+      { id: 'services', label: 'บริการและราคา' },
+      { id: 'process', label: 'ขั้นตอน' },
+      { id: 'projects', label: 'ผลงาน' },
+      { id: 'faq', label: 'คำถาม' }
     ],
-    switchLabel: 'EN',
-    switchAria: 'Switch to English',
-    lineCta: 'แอดไลน์'
+    languageLabel: 'เลือกภาษา',
+    menuOpen: 'เปิดเมนู',
+    menuClose: 'ปิดเมนู',
+    cta: 'ขอราคา'
   },
   cta: {
-    line: 'ทัก LINE ปรึกษาฟรี',
-    quote: 'ขอประเมินราคาฟรี'
+    primary: 'ขอประเมินราคาฟรีทาง LINE',
+    reassurance: 'ไม่มีข้อผูกมัด คุยก่อนแล้วค่อยตัดสินใจ'
   },
   hero: {
-    badge: 'ประจำอยู่ที่สุรินทร์ · รับงานทั่วประเทศ',
-    titleBefore: 'รับทำเว็บไซต์',
-    titleHighlight: 'ที่ลูกค้าหาเจอ',
-    description:
-      'ออกแบบและพัฒนาเว็บไซต์ ระบบหลังบ้าน และแอปพลิเคชัน ให้ร้านค้าและธุรกิจทุกขนาด ' +
-      'ลูกค้าค้นเจอใน Google ใช้งานง่ายบนมือถือ และดูแลต่อได้ไม่ยุ่งยาก',
-    priceLabel: 'เริ่มต้น',
-    priceUnit: 'บาท',
-    priceNote: 'ประเมินราคาฟรี',
-    secondaryCta: 'ดูผลงาน',
-    points: [
-      'คุยงานกับคนทำโดยตรง ไม่ผ่านคนกลาง',
-      'ใช้งานได้ดีบนมือถือทุกหน้า',
-      'วางโครงสร้างให้ Google ค้นเจอ'
+    eyebrow: 'ประจำอยู่ที่สุรินทร์ · รับงานทั่วประเทศ',
+    // Each entry is one line of the H1, broken where the thought breaks.
+    titleLines: ['รับทำเว็บไซต์ให้ธุรกิจ', 'ที่ลูกค้าค้นหาแล้วเจอ'],
+    subtitle:
+      'เว็บไซต์สำหรับร้านอาหาร ที่พัก ร้านค้า คลินิก และบริษัท เปิดบนมือถือได้ลื่น โหลดเร็ว ' +
+      `และวางโครงสร้างให้ Google เข้าใจว่าคุณทำอะไร ราคาเริ่มต้น ${price} บาท`,
+    proofLabel: 'ผลงานที่ผ่านมา',
+    // Small badges floating around the showcase on wide screens
+    chips: [
+      { icon: 'search' as BenefitIcon, label: 'ค้นเจอบน Google' },
+      { icon: 'speed' as BenefitIcon, label: 'เปิดเร็วบนมือถือ' },
+      { icon: 'chat' as BenefitIcon, label: 'ทักผ่าน LINE ได้ทันที' }
     ],
     showcaseCaption: 'ผลงานจริง: เว็บไซต์และระบบติดตามพัสดุ ZQ Cargo',
     showcaseAlt: 'หน้าเว็บไซต์ ZQ Cargo ผลงานรับทำเว็บไซต์ของ KodGenix'
   },
-  industries: {
-    eyebrow: 'เหมาะกับใคร',
-    heading: 'ทำเว็บให้ธุรกิจแบบไหนได้บ้าง',
-    intro:
-      'ตัวอย่างธุรกิจที่เว็บไซต์ช่วยให้ลูกค้าหาเจอ และตัดสินใจเลือกคุณได้ง่ายขึ้น',
+  problem: {
+    eyebrow: 'ทำไมต้องมีเว็บไซต์',
+    heading: ['ลูกค้ากำลังค้นหาสิ่งที่คุณขาย', 'แต่ยังไม่เจอคุณ'],
     items: [
       {
-        icon: 'food' as IndustryIcon,
-        title: 'ร้านอาหาร & คาเฟ่',
-        description:
-          'เมนูพร้อมรูป เวลาเปิด-ปิด แผนที่ร้าน และปุ่มโทรหรือสั่งอาหารได้ในคลิกเดียว'
+        title: 'ค้นใน Google แล้วไม่เจอร้านคุณ',
+        description: 'ลูกค้าพิมพ์หาบริการแบบที่คุณมี แต่ผลการค้นหามีแค่ร้านอื่น'
       },
       {
-        icon: 'stay' as IndustryIcon,
-        title: 'โฮมสเตย์ & ที่พัก',
+        title: 'ข้อมูลกระจายอยู่ในโพสต์เก่า',
         description:
-          'รูปห้องพัก ราคา สิ่งอำนวยความสะดวก และช่องทางให้ลูกค้าจองตรงกับคุณ'
+          'ราคา เวลาเปิดปิด และแผนที่ ซ่อนอยู่ในเพจ ลูกค้าต้องเลื่อนหาเองหรือทักมาถามซ้ำ'
       },
       {
-        icon: 'shop' as IndustryIcon,
-        title: 'ร้านค้า & สินค้า OTOP',
+        title: 'เว็บเดิมใช้บนมือถือยาก',
+        description: 'ตัวหนังสือเล็ก ปุ่มกดยาก โหลดช้า ลูกค้าปิดไปก่อนได้ติดต่อ'
+      }
+    ],
+    solutionTitle: 'เว็บไซต์ที่ลูกค้าหาเจอ และตัดสินใจได้ในหน้าเดียว',
+    solution:
+      'รวมบริการ ราคา รูปผลงาน แผนที่ และปุ่ม LINE ไว้ในที่เดียว ใช้ง่ายบนมือถือ ' +
+      'และบอก Google ชัดเจนว่าคุณทำอะไร อยู่ที่ไหน'
+  },
+  benefits: {
+    eyebrow: 'สิ่งที่คุณได้',
+    heading: 'เว็บไซต์ที่ช่วยหาลูกค้าให้คุณทุกวัน',
+    items: [
+      {
+        icon: 'search' as BenefitIcon,
+        title: 'ลูกค้าค้นเจอบน Google',
         description:
-          'แคตตาล็อกสินค้าอย่างผ้าไหมและงานฝีมือ พร้อมรูปสวย ๆ และสั่งซื้อผ่าน LINE ได้ทันที'
+          'ตั้งชื่อหน้า คำอธิบาย และข้อมูลธุรกิจในรูปแบบที่ Google อ่านเข้าใจ ตั้งแต่วันแรกที่เปิดเว็บ'
       },
       {
-        icon: 'clinic' as IndustryIcon,
-        title: 'คลินิก & ร้านบริการ',
-        description:
-          'รายการบริการ ราคา รีวิวจากลูกค้า และช่องทางนัดหมายล่วงหน้า'
+        icon: 'mobile' as BenefitIcon,
+        title: 'ใช้ง่ายบนมือถือทุกหน้า',
+        description: 'ออกแบบจากจอมือถือก่อน ตัวหนังสืออ่านง่าย ปุ่มใหญ่พอให้กดด้วยนิ้วเดียว'
       },
       {
-        icon: 'company' as IndustryIcon,
-        title: 'บริษัท & ห้างร้าน',
-        description:
-          'เว็บไซต์แนะนำบริษัทที่ดูน่าเชื่อถือ เพิ่มโอกาสได้ลูกค้าและคู่ค้าใหม่'
+        icon: 'speed' as BenefitIcon,
+        title: 'เปิดเร็วแม้ใช้เน็ตมือถือ',
+        description: 'หน้าเว็บเบา ไม่มีสคริปต์ที่ไม่จำเป็น ลูกค้าเห็นข้อมูลก่อนจะเปลี่ยนใจ'
       },
       {
-        icon: 'system' as IndustryIcon,
-        title: 'ธุรกิจที่ต้องการระบบ',
-        description:
-          'ระบบหลังบ้าน สต็อกสินค้า สมาชิก หรือติดตามพัสดุ แบบที่ทำให้ ZQ Cargo'
+        icon: 'chat' as BenefitIcon,
+        title: 'ทักหาคุณได้ในคลิกเดียว',
+        description: 'ปุ่ม LINE โทร และแผนที่ อยู่ในจุดที่เห็นทันที ลูกค้าไม่ต้องเลื่อนหา'
+      },
+      {
+        icon: 'person' as BenefitIcon,
+        title: 'คุยกับคนทำโดยตรง',
+        description: 'ไม่มีคนกลาง ถามหรือขอแก้อะไรก็ได้คำตอบจากคนที่เขียนเว็บให้คุณเอง'
       }
     ]
   },
+  tagline: {
+    // "|" marks where a line may wrap on narrow screens; Thai has no spaces to break at.
+    lines: ['เว็บไซต์ที่ดี|ไม่ได้มีไว้แค่สวย', 'แต่ทำให้ลูกค้า|ตัดสินใจทักหาคุณ']
+  },
   services: {
-    eyebrow: 'บริการ',
+    eyebrow: 'บริการและราคา',
     heading: 'บริการรับทำเว็บไซต์',
-    intro:
-      'ดูแลให้ครบตั้งแต่ออกแบบ พัฒนา จนนำขึ้นออนไลน์พร้อมใช้งาน',
+    intro: 'ดูแลครบตั้งแต่ออกแบบ พัฒนา จนนำขึ้นออนไลน์พร้อมใช้งาน',
     items: [
       {
         icon: 'website' as ServiceIcon,
-        title: 'เว็บไซต์ธุรกิจ & ร้านค้า',
+        title: 'เว็บไซต์ธุรกิจและร้านค้า',
         description:
-          'เว็บไซต์แนะนำร้าน บริษัท หรือแลนดิ้งเพจ รองรับมือถือ โหลดเร็ว และพร้อมให้ลูกค้าค้นเจอใน Google'
+          'เว็บไซต์แนะนำร้าน บริษัท หรือแลนดิ้งเพจ ใช้ง่ายบนมือถือ โหลดเร็ว และพร้อมให้ลูกค้าค้นเจอใน Google'
       },
       {
         icon: 'webapp' as ServiceIcon,
-        title: 'เว็บแอป & ระบบหลังบ้าน',
+        title: 'เว็บแอปและระบบหลังบ้าน',
         description:
           'ระบบจัดการข้อมูล ระบบสมาชิก ระบบติดตามสินค้าและพัสดุ หรือระบบที่ออกแบบตามการทำงานของคุณ'
       },
       {
         icon: 'mobile' as ServiceIcon,
         title: 'แอปพลิเคชันมือถือ',
-        description:
-          'แอปที่เชื่อมกับระบบหลังบ้านชุดเดียวกับเว็บไซต์ จัดการข้อมูลได้จากที่เดียว'
+        description: 'แอปที่เชื่อมกับระบบหลังบ้านชุดเดียวกับเว็บไซต์ จัดการข้อมูลได้จากที่เดียว'
       },
       {
         icon: 'care' as ServiceIcon,
-        title: 'ปรับปรุงเว็บเดิม & ดูแลเซิร์ฟเวอร์',
+        title: 'ปรับปรุงเว็บเดิมและดูแลเซิร์ฟเวอร์',
         description:
           'แก้ไข อัปเดต ย้ายโฮสติ้ง ตั้งค่าโดเมน และดูแลเซิร์ฟเวอร์บน AWS หรือ DigitalOcean'
       }
@@ -147,6 +166,15 @@ const th = {
       note: 'ราคาจริงขึ้นอยู่กับขอบเขตงาน',
       points: ['ประเมินราคาฟรี ไม่มีข้อผูกมัด', 'แจ้งราคาและระยะเวลาก่อนเริ่มงาน']
     },
+    industriesHeading: 'เหมาะกับธุรกิจแบบไหน',
+    industries: [
+      { icon: 'food' as IndustryIcon, label: 'ร้านอาหารและคาเฟ่' },
+      { icon: 'stay' as IndustryIcon, label: 'โฮมสเตย์และที่พัก' },
+      { icon: 'shop' as IndustryIcon, label: 'ร้านค้าและสินค้า OTOP' },
+      { icon: 'clinic' as IndustryIcon, label: 'คลินิกและร้านบริการ' },
+      { icon: 'company' as IndustryIcon, label: 'บริษัทและห้างร้าน' },
+      { icon: 'system' as IndustryIcon, label: 'ธุรกิจที่ต้องการระบบหลังบ้าน' }
+    ],
     areaHeading: 'รับงานทั่วประเทศ',
     area:
       'ประจำอยู่ที่จังหวัดสุรินทร์ คุยงาน ส่งงาน และตรวจงานผ่าน LINE ได้ทุกที่ ' +
@@ -154,45 +182,37 @@ const th = {
   },
   process: {
     eyebrow: 'ขั้นตอน',
-    heading: 'ขั้นตอนการทำงาน',
-    intro: 'ง่าย ๆ 4 ขั้นตอน คุยกันผ่าน LINE ได้ตลอด',
+    heading: 'มีเว็บไซต์ของตัวเองใน 3 ขั้นตอน',
+    intro: 'คุยกันผ่าน LINE ได้ตลอดทาง ไม่ต้องนัดเจอ',
     steps: [
       {
-        title: 'ทัก LINE',
+        title: 'ทัก LINE เล่าสิ่งที่อยากได้',
         description:
-          'เล่าว่าธุรกิจของคุณคืออะไร อยากได้เว็บแบบไหน มีเว็บตัวอย่างที่ชอบก็ส่งมาได้'
-      },
-      {
-        title: 'ประเมินราคาฟรี',
-        description:
-          'สรุปขอบเขตงาน ราคา และระยะเวลาให้ก่อน ตกลงกันแล้วค่อยเริ่มทำ'
+          'บอกว่าธุรกิจคุณทำอะไร อยากได้เว็บแบบไหน มีเว็บตัวอย่างที่ชอบก็ส่งมาได้ ' +
+          'แล้วรับขอบเขตงาน ราคา และระยะเวลาก่อนตัดสินใจ'
       },
       {
         title: 'ออกแบบและพัฒนา',
-        description: 'ส่งงานให้ดูระหว่างทำ ปรับแก้ได้ก่อนเปิดใช้งานจริง'
+        description: 'เห็นงานระหว่างทำ และขอปรับแก้ได้ก่อนเปิดใช้งานจริง'
       },
       {
         title: 'เปิดใช้งานจริง',
-        description:
-          'นำเว็บขึ้นออนไลน์ ตั้งค่าโดเมน และพร้อมให้ลูกค้าค้นเจอใน Google'
+        description: 'นำเว็บขึ้นออนไลน์ ตั้งค่าโดเมน และพร้อมให้ลูกค้าค้นเจอใน Google'
       }
     ]
   },
   projects: {
     eyebrow: 'ผลงาน',
     heading: 'ผลงานที่ผ่านมา',
-    intro: 'เว็บไซต์และระบบที่ใช้งานจริง ลองเข้าไปดูได้เลย',
+    intro: 'เว็บไซต์และเว็บแอปที่เปิดใช้งานอยู่ กดเข้าไปลองใช้ได้เลย',
     imageAltPrefix: 'ผลงานรับทำเว็บไซต์',
-    visit: 'ดูเว็บไซต์'
-  },
-  tech: {
-    eyebrow: 'เครื่องมือ',
-    heading: 'เทคโนโลยีที่ใช้',
-    intro: 'เครื่องมือมาตรฐานที่ใช้ทำเว็บไซต์และระบบในปัจจุบัน ปลอดภัย และต่อยอดได้'
+    visit: 'เปิดเว็บไซต์',
+    toolsHeading: 'เครื่องมือที่ใช้สร้าง'
   },
   faq: {
     eyebrow: 'คำถาม',
     heading: 'คำถามที่พบบ่อย',
+    intro: 'ไม่เจอคำตอบที่หา ทัก LINE มาถามได้เลย',
     items: [
       {
         question: 'ทำเว็บไซต์ราคาเท่าไหร่?',
@@ -207,6 +227,15 @@ const th = {
       {
         question: 'ยังไม่มีโดเมนหรือโฮสติ้ง ทำได้ไหม?',
         answer: 'ได้ ช่วยแนะนำการจดโดเมน และตั้งค่าให้เว็บออนไลน์ได้ครบ'
+      },
+      {
+        question: 'ต้องเตรียมอะไรบ้างก่อนเริ่ม?',
+        answer:
+          'แค่รู้ว่าอยากให้ลูกค้าเห็นอะไร ส่วนข้อมูลร้าน รูปภาพ และโลโก้ ส่งมาทาง LINE ได้ ยังไม่ครบก็ค่อย ๆ เพิ่มระหว่างทำได้'
+      },
+      {
+        question: 'ทำเว็บสองภาษาได้ไหม?',
+        answer: 'ได้ ทำได้ทั้งภาษาไทยและภาษาอังกฤษ แบบเดียวกับเว็บไซต์นี้'
       },
       {
         question: 'อยู่ที่ไหน รับงานพื้นที่ไหนบ้าง?',
@@ -226,15 +255,27 @@ const th = {
   },
   contact: {
     status: 'เปิดรับงานอยู่',
-    heading: 'พร้อมมีเว็บไซต์ของตัวเองหรือยัง?',
-    description:
-      'ทักมาเล่าไอเดียได้เลย ปรึกษาและประเมินราคาฟรี ไม่มีข้อผูกมัด',
+    heading: ['พร้อมให้ลูกค้า', 'หาคุณเจอแล้วหรือยัง?'],
+    description: 'ทักมาเล่าว่าธุรกิจคุณทำอะไร แล้วรับราคาและระยะเวลาก่อนตัดสินใจ',
+    assurances: [
+      { title: 'ประเมินราคาฟรี', description: 'ไม่มีข้อผูกมัด คุยแล้วไม่ทำต่อก็ได้' },
+      { title: 'รู้ราคาก่อนเริ่มงาน', description: 'สรุปขอบเขต ราคา และระยะเวลาให้ก่อนเสมอ' },
+      { title: 'เห็นงานก่อนเปิดจริง', description: 'ขอปรับแก้ได้ระหว่างทำ ก่อนเว็บขึ้นออนไลน์' }
+    ],
     lineIdLabel: 'LINE ID',
     qrCaption: 'สแกนเพื่อแอดไลน์',
     emailLabel: 'หรืออีเมล'
   },
+  notFound: {
+    eyebrow: 'ข้อผิดพลาด 404',
+    heading: 'ไม่พบหน้าที่คุณกำลังหา',
+    description: 'ลิงก์อาจพิมพ์ผิด หรือหน้านี้ถูกย้ายไปแล้ว ลองกลับไปเริ่มที่หน้าแรก',
+    back: 'กลับหน้าแรก'
+  },
   footer: {
-    tagline: 'รับทำเว็บไซต์ · ประจำอยู่ที่สุรินทร์ รับงานทั่วประเทศ'
+    tagline: 'รับทำเว็บไซต์ · ประจำอยู่ที่สุรินทร์ รับงานทั่วประเทศ',
+    menuHeading: 'เมนู',
+    contactHeading: 'ติดต่อ'
   },
   schema: {
     areaServed: ['จังหวัดสุรินทร์', 'จังหวัดบุรีรัมย์', 'จังหวัดศรีสะเกษ'],
@@ -248,106 +289,120 @@ export type Dictionary = typeof th
 
 const en: Dictionary = {
   meta: {
-    title: `Website Development in Surin & Across Thailand – from ${price} THB | KodGenix`,
+    title: `Website Development in Surin & Across Thailand, from ${price} THB | KodGenix`,
     description:
-      `Websites, web apps and back-office systems from ${price} THB, by a full stack developer based in Surin ` +
+      `Websites, web apps and back office systems from ${price} THB, by a full stack developer based in Surin ` +
       `and working with clients across Thailand. Free consultation on LINE: ${LINE_ID}`,
     ogLocale: 'en_US',
-    ogImageAlt: 'KodGenix – website development in Surin and across Thailand'
+    ogImageAlt: 'KodGenix website development in Surin and across Thailand'
   },
+  skipLink: 'Skip to content',
   nav: {
     label: 'Main navigation',
     home: 'KodGenix home',
     links: [
-      { href: '#services', label: 'Services' },
-      { href: '#process', label: 'Process' },
-      { href: '#projects', label: 'Work' },
-      { href: '#faq', label: 'FAQ' }
+      { id: 'benefits', label: 'Benefits' },
+      { id: 'services', label: 'Services' },
+      { id: 'process', label: 'Process' },
+      { id: 'projects', label: 'Work' },
+      { id: 'faq', label: 'FAQ' }
     ],
-    switchLabel: 'TH',
-    switchAria: 'เปลี่ยนเป็นภาษาไทย',
-    lineCta: 'Add on LINE'
+    languageLabel: 'Choose language',
+    menuOpen: 'Open menu',
+    menuClose: 'Close menu',
+    cta: 'Get a quote'
   },
   cta: {
-    line: 'Chat on LINE – free',
-    quote: 'Get a free quote'
+    primary: 'Get a free quote on LINE',
+    reassurance: 'No obligation. Talk first, decide later.'
   },
   hero: {
-    badge: 'Based in Surin · Working nationwide',
-    titleBefore: 'Websites that get your business',
-    titleHighlight: 'found',
-    description:
-      'Websites, back-office systems and apps for shops and businesses of every size. ' +
-      'Easy to find on Google, easy to use on a phone, and easy to keep up to date.',
-    priceLabel: 'From',
-    priceUnit: 'THB',
-    priceNote: 'free quote',
-    secondaryCta: 'See the work',
-    points: [
-      'Talk directly to the person building it',
-      'Works well on every phone',
-      'Built so Google can find you'
+    eyebrow: 'Based in Surin · Working nationwide',
+    titleLines: ['A website that gets', 'your business found'],
+    subtitle:
+      'Websites for restaurants, homestays, shops, clinics and companies. Smooth on a phone, quick to load, ' +
+      `and structured so Google understands what you do. From ${price} THB.`,
+    proofLabel: 'Recent work',
+    chips: [
+      { icon: 'search', label: 'Found on Google' },
+      { icon: 'speed', label: 'Fast on mobile' },
+      { icon: 'chat', label: 'One tap to LINE' }
     ],
     showcaseCaption: 'Real work: the ZQ Cargo website and parcel tracking system',
     showcaseAlt: 'The ZQ Cargo website, built by KodGenix'
   },
-  industries: {
-    eyebrow: 'Who it’s for',
-    heading: 'Websites for every kind of local business',
-    intro:
-      'A few examples of businesses where a website helps customers find you and choose you.',
+  problem: {
+    eyebrow: 'Why a website',
+    heading: ['Customers are searching for what you sell,', 'but not finding you'],
     items: [
       {
-        icon: 'food',
-        title: 'Restaurants & cafés',
-        description:
-          'Menu with photos, opening hours, a map, and one-tap buttons to call or order.'
+        title: 'Google shows everyone but you',
+        description: 'People search for the service you offer, and the results list other businesses.'
       },
       {
-        icon: 'stay',
-        title: 'Homestays & hotels',
+        title: 'Your details are buried in old posts',
         description:
-          'Room photos, rates, amenities, and a way for guests to book with you directly.'
+          'Prices, opening hours and the map sit somewhere on your page, so customers scroll or ask again.'
       },
       {
-        icon: 'shop',
-        title: 'Shops & local products',
+        title: 'Your old site is hard to use on a phone',
+        description: 'Tiny text, fiddly buttons and slow loading. Visitors leave before they get in touch.'
+      }
+    ],
+    solutionTitle: 'One page where customers find you and decide',
+    solution:
+      'Services, prices, photos, the map and a LINE button in one place. Easy on a phone, ' +
+      'and clear to Google about what you do and where you are.'
+  },
+  benefits: {
+    eyebrow: 'What you get',
+    heading: 'A website that brings in customers every day',
+    items: [
+      {
+        icon: 'search',
+        title: 'Found on Google',
         description:
-          'A catalogue for products like silk and handicrafts, with great photos and ordering via LINE.'
+          'Page titles, descriptions and business details written in a form Google understands, from the day you launch.'
       },
       {
-        icon: 'clinic',
-        title: 'Clinics & services',
-        description: 'Services, prices, customer reviews and online appointments.'
+        icon: 'mobile',
+        title: 'Easy on every phone',
+        description: 'Designed for phones first, with readable text and buttons big enough for one thumb.'
       },
       {
-        icon: 'company',
-        title: 'Companies',
-        description:
-          'A credible company website that helps you win new customers and partners.'
+        icon: 'speed',
+        title: 'Quick on mobile data',
+        description: 'Light pages with no unnecessary scripts, so customers see your details before they lose interest.'
       },
       {
-        icon: 'system',
-        title: 'Businesses that need a system',
-        description:
-          'Back-office, stock, membership or parcel tracking – like the system built for ZQ Cargo.'
+        icon: 'chat',
+        title: 'One tap to reach you',
+        description: 'LINE, phone and map buttons sit where people see them first. Nobody has to hunt for them.'
+      },
+      {
+        icon: 'person',
+        title: 'Talk to the person building it',
+        description: 'No middleman. Questions and changes go straight to the developer who writes your site.'
       }
     ]
   },
+  tagline: {
+    lines: ['A good website does more than look nice.', 'It gets the right customers to message you.']
+  },
   services: {
-    eyebrow: 'Services',
-    heading: 'Website Development Services',
+    eyebrow: 'Services and pricing',
+    heading: 'Website development services',
     intro: 'Everything from design and development through to launch.',
     items: [
       {
         icon: 'website',
-        title: 'Business & shop websites',
+        title: 'Business and shop websites',
         description:
-          'Company profiles, shop websites and landing pages that are mobile-friendly, fast and ready for Google.'
+          'Company profiles, shop websites and landing pages that work well on phones, load fast and are ready for Google.'
       },
       {
         icon: 'webapp',
-        title: 'Web apps & back-office systems',
+        title: 'Web apps and back office systems',
         description:
           'Data management, membership, product and parcel tracking, or a system built around how you work.'
       },
@@ -355,11 +410,11 @@ const en: Dictionary = {
         icon: 'mobile',
         title: 'Mobile apps',
         description:
-          'Apps connected to the same back-office as your website, so all your data lives in one place.'
+          'Apps connected to the same back office as your website, so all your data lives in one place.'
       },
       {
         icon: 'care',
-        title: 'Website updates & server care',
+        title: 'Website updates and server care',
         description:
           'Fixes, updates, hosting migration, domain setup and server management on AWS or DigitalOcean.'
       }
@@ -370,6 +425,15 @@ const en: Dictionary = {
       note: 'Final price depends on scope',
       points: ['Free quote, no obligation', 'Price and timeline agreed before work starts']
     },
+    industriesHeading: 'Who it suits',
+    industries: [
+      { icon: 'food', label: 'Restaurants and cafés' },
+      { icon: 'stay', label: 'Homestays and hotels' },
+      { icon: 'shop', label: 'Shops and local products' },
+      { icon: 'clinic', label: 'Clinics and services' },
+      { icon: 'company', label: 'Companies' },
+      { icon: 'system', label: 'Businesses that need a system' }
+    ],
     areaHeading: 'Working nationwide',
     area:
       'Based in Surin province. Briefing, delivery and reviews all happen over LINE, ' +
@@ -377,45 +441,37 @@ const en: Dictionary = {
   },
   process: {
     eyebrow: 'Process',
-    heading: 'How it works',
-    intro: 'Four simple steps, with LINE chat the whole way.',
+    heading: 'Your website in 3 steps',
+    intro: 'Everything happens over LINE. No meetings needed.',
     steps: [
       {
-        title: 'Message on LINE',
+        title: 'Tell me what you need on LINE',
         description:
-          'Tell me about your business and the website you want. Examples you like are welcome.'
+          'Describe your business and the website you want, with examples if you have them. ' +
+          'You get the scope, price and timeline before you decide.'
       },
       {
-        title: 'Free quote',
-        description:
-          'You get the scope, price and timeline first. Work starts once we agree.'
-      },
-      {
-        title: 'Design & build',
-        description: 'See the work as it progresses and request changes before launch.'
+        title: 'Design and build',
+        description: 'See the work as it progresses and ask for changes before launch.'
       },
       {
         title: 'Go live',
-        description:
-          'The site goes online with your domain, ready to be found on Google.'
+        description: 'The site goes online with your domain, ready to be found on Google.'
       }
     ]
   },
   projects: {
     eyebrow: 'Work',
     heading: 'Recent work',
-    intro: 'Websites and systems in real use. Take a look.',
+    intro: 'Websites and web apps that are live today. Open one and try it.',
     imageAltPrefix: 'Website project',
-    visit: 'Visit site'
-  },
-  tech: {
-    eyebrow: 'Tools',
-    heading: 'Technology',
-    intro: 'Standard, secure tools used to build modern websites and systems that can grow with you.'
+    visit: 'Open site',
+    toolsHeading: 'Built with'
   },
   faq: {
     eyebrow: 'FAQ',
     heading: 'Frequently asked questions',
+    intro: 'Can’t find your answer? Ask on LINE.',
     items: [
       {
         question: 'How much does a website cost?',
@@ -430,6 +486,15 @@ const en: Dictionary = {
       {
         question: 'I don’t have a domain or hosting yet. Is that OK?',
         answer: 'Yes. You’ll get help registering a domain and everything needed to put the site online.'
+      },
+      {
+        question: 'What do I need to prepare?',
+        answer:
+          'Just an idea of what customers should see. Business details, photos and your logo can be sent over LINE, and anything missing can be added as we go.'
+      },
+      {
+        question: 'Can the website be in two languages?',
+        answer: 'Yes. Thai and English, just like this website.'
       },
       {
         question: 'Where are you based, and where do you work?',
@@ -449,15 +514,27 @@ const en: Dictionary = {
   },
   contact: {
     status: 'Open for new work',
-    heading: 'Ready for a website of your own?',
-    description:
-      'Send your idea over. Consultation and quotes are free, with no obligation.',
+    heading: ['Ready for customers', 'to find you?'],
+    description: 'Tell me what your business does, and get a price and timeline before you decide.',
+    assurances: [
+      { title: 'Free quote', description: 'No obligation. You can stop after the first chat.' },
+      { title: 'Price before work starts', description: 'Scope, price and timeline are always agreed first.' },
+      { title: 'See it before launch', description: 'Ask for changes while it is built, before the site goes live.' }
+    ],
     lineIdLabel: 'LINE ID',
     qrCaption: 'Scan to add on LINE',
     emailLabel: 'or email'
   },
+  notFound: {
+    eyebrow: 'Error 404',
+    heading: 'This page could not be found',
+    description: 'The link may be mistyped, or the page has moved. Start again from the home page.',
+    back: 'Back to the home page'
+  },
   footer: {
-    tagline: 'Website development · Based in Surin, working across Thailand'
+    tagline: 'Website development · Based in Surin, working across Thailand',
+    menuHeading: 'Menu',
+    contactHeading: 'Contact'
   },
   schema: {
     areaServed: ['Surin Province', 'Buriram Province', 'Sisaket Province'],
@@ -468,3 +545,8 @@ const en: Dictionary = {
 }
 
 export const dictionaries: Record<Locale, Dictionary> = { th, en }
+
+/** Home page path plus a section anchor, so links also work from the 404 page. */
+export function sectionHref(locale: Locale, id: string) {
+  return `${localePath[locale]}#${id}`
+}

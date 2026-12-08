@@ -1,30 +1,39 @@
 import React from 'react'
-import { LuPlus } from 'react-icons/lu'
+import { PiPlus } from 'react-icons/pi'
 import { Section, SectionHeader } from '@/components/ui'
 import { dictionaries, type Locale } from '@/constants/i18n'
 
-/** Native <details>: no JavaScript, and every answer stays in the HTML for search engines. */
+/** Objection handling in plain question and answer form (A2, A7 for AEO). */
 export default function Faq({ locale }: { locale: Locale }) {
   const t = dictionaries[locale].faq
 
   return (
-    <Section id="faq">
-      <SectionHeader eyebrow={t.eyebrow} title={t.heading} />
-      <div className="divide-y divide-hairline rounded-3xl border border-hairline bg-surface">
-        {t.items.map((item) => (
-          <details key={item.question} className="group">
-            <summary className="flex min-h-[64px] cursor-pointer items-center justify-between gap-4 px-6 py-4 text-body font-semibold text-ink md:px-8">
-              {item.question}
-              <LuPlus
-                className="h-6 w-6 shrink-0 text-accent transition group-open:rotate-45"
-                aria-hidden
-              />
-            </summary>
-            <p className="max-w-text px-6 pb-6 text-body text-ink-secondary md:px-8">
-              {item.answer}
-            </p>
-          </details>
-        ))}
+    <Section id="faq" labelledBy="faq-title">
+      <div className="grid gap-12 lg:grid-cols-3">
+        <SectionHeader
+          id="faq-title"
+          eyebrow={t.eyebrow}
+          title={t.heading}
+          intro={t.intro}
+          className="lg:sticky lg:top-24 lg:self-start"
+        />
+        <div className="flex flex-col gap-3 lg:col-span-2">
+          {t.items.map((item) => (
+            <details
+              key={item.question}
+              className="group rounded-2xl border border-hairline bg-surface transition open:bg-surface-2"
+            >
+              <summary className="title-2 flex cursor-pointer items-center justify-between gap-4 rounded-2xl p-6 text-ink transition hover:text-ink-secondary">
+                {item.question}
+                <PiPlus
+                  className="h-5 w-5 shrink-0 text-ink-tertiary transition duration-500 group-open:rotate-45"
+                  aria-hidden
+                />
+              </summary>
+              <p className="body-3 px-6 pb-6 text-ink-secondary">{item.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </Section>
   )

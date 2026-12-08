@@ -1,8 +1,17 @@
-import { Anuphan } from 'next/font/google'
+import { Anuphan, Manrope } from 'next/font/google'
 
-// One family for Thai and Latin text (variable font: weights 400 and 600 are used).
+// The site's typeface (landing-page-design allows Geist, Manrope or Poppins).
+export const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  display: 'swap'
+})
+
+// None of the allowed typefaces has Thai glyphs; Anuphan supplies only those.
 export const anuphan = Anuphan({
-  subsets: ['thai', 'latin'],
+  subsets: ['thai'],
   variable: '--font-anuphan',
   display: 'swap'
 })
+
+export const fontVariables = `${manrope.variable} ${anuphan.variable}`
