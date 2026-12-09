@@ -3,13 +3,52 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* For looping ambient motion: a gentle sine in and out */
+    --ease-wave: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  /* Thai stacks vowels and tone marks above and below the line, so the
+     tight 1.0–1.2 line heights of the big headings would make lines collide. */
+  :lang(th) {
+    --lh-heading-1: 1.3;
+    --lh-heading-2: 1.3;
+    --lh-heading-3: 1.3;
+    --lh-heading-4: 1.3;
+  }
+
   html {
     scroll-behavior: smooth;
   }
 
-  /* Keep anchored sections clear of the fixed header */
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  figcaption,
+  summary {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8b6cff;
+    outline-offset: 2px;
+  }
+
+  /* Keep anchored sections clear of the floating header */
   section[id] {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 96px;
   }
 
   summary {
@@ -23,11 +62,325 @@
     html {
       scroll-behavior: auto;
     }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
   }
+}
+
+/* Named text styles (landing-page-design B1). Every text element uses one. */
+@layer components {
+  .heading-1 { font-size: 3.75rem; line-height: var(--lh-heading-1, 1); font-weight: 600; }
+  .heading-2 { font-size: 3rem; line-height: var(--lh-heading-2, 1); font-weight: 600; }
+  .heading-3 { font-size: 2.25rem; line-height: var(--lh-heading-3, 2.5rem); font-weight: 600; }
+  .heading-4 { font-size: 1.875rem; line-height: var(--lh-heading-4, 2.25rem); font-weight: 600; }
+  .heading-5 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
+  .heading-6 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+
+  .title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; }
+  .title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+  .title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+  .title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+  .title-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+
+  .body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+  .body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+  .body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+  .body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+  .body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+  .body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+  /* Body 7: the hero subheadline, the next step up from Body 3 */
+  .body-7 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 400; }
+
+  .button-lg { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
+  .button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+  .button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+  .button-xsm { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+
+  .caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+  .caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+  .caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+  .caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+  .caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
+
+  /* B5: the hero heading's white to grey gradient, on the text only. The
+     vertical padding keeps Thai marks above the line inside the painted area. */
+  .hero-heading {
+    background-image: linear-gradient(to right, #ffffff, #9b9b9b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-block: 8px;
+  }
+}
+
+/* B7 scroll reveals: hidden only once JavaScript has marked <html class="js">,
+   so the page stays readable without it. */
+.js [data-reveal] {
+  transition:
+    opacity 700ms var(--ease),
+    transform 700ms var(--ease);
+}
+.js [data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+/* Items inside a revealed block follow one after another (--i is their index) */
+.js [data-reveal] [data-stagger] {
+  transition:
+    opacity 700ms var(--ease),
+    transform 700ms var(--ease);
+  transition-delay: calc(min(var(--i, 0), 6) * 80ms);
+}
+.js [data-reveal='hidden'] [data-stagger] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* B11 tagline reveal: each word goes from muted to full colour */
+.js [data-word] {
+  opacity: 0.3;
+  transition: opacity 500ms var(--ease);
+}
+.js [data-word][data-on] {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------------
+   Ambient background and decorative motion. The skill asks for flat
+   backgrounds; the user asked for a background with more life, and the
+   user wins. Everything here animates transform or opacity only.
+   ------------------------------------------------------------------------ */
+
+/* Soft coloured light drifting behind the whole page */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  animation: var(--orb-name) var(--orb-time) var(--ease-wave) infinite alternate;
+}
+.orb-violet {
+  --orb-name: drift-1;
+  --orb-time: 26s;
+  width: 60vmax;
+  height: 60vmax;
+  left: -20vmax;
+  top: -24vmax;
+  background: radial-gradient(closest-side, rgba(139, 108, 255, 0.22), transparent);
+}
+.orb-indigo {
+  --orb-name: drift-2;
+  --orb-time: 32s;
+  width: 55vmax;
+  height: 55vmax;
+  right: -22vmax;
+  top: 30vh;
+  background: radial-gradient(closest-side, rgba(79, 70, 229, 0.16), transparent);
+}
+.orb-green {
+  --orb-name: drift-3;
+  --orb-time: 38s;
+  width: 48vmax;
+  height: 48vmax;
+  left: 15vw;
+  bottom: -28vmax;
+  background: radial-gradient(closest-side, rgba(6, 199, 85, 0.07), transparent);
+}
+@keyframes drift-1 {
+  to { transform: translate3d(14vw, 12vh, 0) scale(1.2); }
+}
+@keyframes drift-2 {
+  to { transform: translate3d(-16vw, -10vh, 0) scale(0.85); }
+}
+@keyframes drift-3 {
+  to { transform: translate3d(10vw, -14vh, 0) scale(1.15); }
+}
+
+/* Hero: a fine grid fading out from the top, under a slowly breathing light */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
+}
+.hero-light {
+  background: radial-gradient(ellipse 50% 50% at 50% 0%, rgba(139, 108, 255, 0.35), transparent 70%);
+  animation: breathe 8s var(--ease-wave) infinite alternate;
+}
+@keyframes breathe {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+/* Hero entrance on load, one element after another */
+.rise {
+  animation: rise 800ms var(--ease) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Badges bobbing around the showcase */
+.float {
+  animation: float 6s var(--ease-wave) infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* The showcase starts tilted back and lies flat as it scrolls into view */
+@supports (animation-timeline: view()) {
+  .unfold {
+    transform-origin: 50% 0%;
+    animation: unfold var(--ease) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+  @keyframes unfold {
+    from { transform: perspective(1200px) rotateX(16deg) scale(0.94); }
+    to { transform: none; }
+  }
+}
+
+/* A sheen that crosses the main LINE button every few seconds */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-150%) skewX(-20deg);
+  animation: shine 5s var(--ease) 1.5s infinite;
+  pointer-events: none;
+}
+@keyframes shine {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  25%, 100% { transform: translateX(350%) skewX(-20deg); }
+}
+
+/* Cards light up around the pointer (SpotlightTracker sets --x and --y) */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+[data-spotlight]::before,
+[data-spotlight]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms var(--ease);
+}
+/* a ring that follows the pointer along the edge */
+[data-spotlight]::before {
+  padding: 1px;
+  background: radial-gradient(240px circle at var(--x, 50%) var(--y, 50%), rgba(139, 108, 255, 0.8), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+/* and a soft glow inside, behind the content */
+[data-spotlight]::after {
+  z-index: -1;
+  background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgba(139, 108, 255, 0.12), transparent 70%);
+}
+[data-spotlight]:hover::before,
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+
+/* Endless strip of tools; the list is rendered twice and moves by half */
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  /* constant speed is what makes the loop seamless */
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Light running around the closing card's edge */
+.beam {
+  animation: beam-spin 6s linear infinite;
+}
+@keyframes beam-spin {
+  to { transform: rotate(1turn); }
+}
+
+/* The tagline's glow brightens as its words light up (--lit from 0 to 1) */
+.tagline-glow {
+  position: relative;
+  isolation: isolate;
+}
+.tagline-glow::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(139, 108, 255, 0.28), transparent);
+  opacity: var(--lit, 0);
+  transition: opacity 500ms var(--ease);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal='hidden'],
+  .js [data-reveal='hidden'] [data-stagger] {
+    transform: none;
+  }
+  .js [data-word] {
+    opacity: 1;
+  }
+  .tagline-glow::before {
+    opacity: 1;
+  }
+  .orb,
+  .hero-light,
+  .float,
+  .unfold,
+  .beam,
+  .shine::after {
+    animation: none;
+  }
+  .shine::after {
+    display: none;
+  }
+  .rise {
+    animation-name: fade-in;
+  }
+  /* Show the tools as a still, wrapped list */
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .marquee-track [aria-hidden='true'] {
+    display: none;
+  }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

@@ -2,20 +2,21 @@ import type { Config } from 'tailwindcss'
 import defaultTheme from 'tailwindcss/defaultTheme'
 
 /**
- * Design tokens (mobile-app-ui-design skill):
- * - 60/30/10: `ground`/`surface` neutrals, `ink` text, `accent` violet for the 10 %.
- *   `line-brand` (LINE green) is reserved for the LINE call to action.
- * - Text hierarchy by opacity: ink 100 % headings, secondary 72 %, tertiary 56 %.
- * - Four type sizes (caption, body, title, display; the `-lg` steps are the same
- *   roles at md+), two weights (400, 600). Spacing stays on the 8-pt grid.
+ * Visual system from the landing-page-design skill (Part B):
+ * - Dark backgrounds only from its palette: #000000, #181818, #1F1F1F, #272727.
+ *   Flat, never gradients. Violet stays as the brand accent for text and icons.
+ * - Font sizes come from Tailwind's default scale through the named text
+ *   styles in globals.css (heading-1 … caption-5); no custom sizes here.
+ * - Spacing uses only 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96 px.
+ * - Every transition uses the base curve; hover colour shifts default to 300 ms.
  */
 const config: Config = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        ground: '#0B0A14',
-        surface: { DEFAULT: '#13111F', 2: '#1B1830' },
+        ground: '#000000',
+        surface: { DEFAULT: '#181818', 2: '#1F1F1F', 3: '#272727' },
         hairline: 'rgba(255, 255, 255, 0.08)',
         ink: {
           DEFAULT: '#FFFFFF',
@@ -26,22 +27,19 @@ const config: Config = {
         'line-brand': '#06C755'
       },
       fontFamily: {
-        sans: ['var(--font-anuphan)', ...defaultTheme.fontFamily.sans]
+        // Manrope for Latin; it has no Thai glyphs, so Thai falls through to Anuphan.
+        sans: ['var(--font-manrope)', 'var(--font-anuphan)', ...defaultTheme.fontFamily.sans]
       },
-      fontSize: {
-        caption: ['14px', { lineHeight: '24px' }],
-        body: ['16px', { lineHeight: '28px' }],
-        title: ['24px', { lineHeight: '36px' }],
-        'title-lg': ['32px', { lineHeight: '44px' }],
-        display: ['40px', { lineHeight: '52px' }],
-        'display-lg': ['56px', { lineHeight: '72px' }]
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        base: 'cubic-bezier(0.22, 1, 0.36, 1)'
       },
-      boxShadow: {
-        card: '0 8px 32px rgba(76, 48, 180, 0.12)',
-        line: 'inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 24px rgba(6, 199, 85, 0.24)'
+      transitionDuration: {
+        DEFAULT: '300ms'
       },
       maxWidth: {
         page: '1120px',
+        hero: '680px',
         text: '600px'
       }
     }
